@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b84fe">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icon.svg">
+<title>गोप्य च्याट</title>
+<style>
+:root{--bg:#fff;--ink:#111;--mute:#8a8a8e;--line:#e5e5ea;--blue:#0b84fe;--theirs:#e9e9eb;--bar:#f7f7f8}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--ink:#f2f2f7;--mute:#98989d;--line:#2c2c2e;--theirs:#262629;--bar:#1c1c1e;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.4 system-ui,"Noto Sans Devanagari",sans-serif;display:flex;justify-content:center}
+.view{width:100%;max-width:560px;height:100%;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+[hidden]{display:none!important}
+header{display:flex;align-items:center;gap:6px;padding:10px 12px;background:var(--bar);border-bottom:1px solid var(--line)}
+header h1{font-size:1.1rem;margin:0;flex:1;font-weight:600;text-align:center}
+button{font:inherit;border:0;background:none;color:var(--blue);cursor:pointer;padding:6px 8px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:8px 14px;flex:1;min-width:0}
+.row{display:flex;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
+#list{list-style:none;margin:0;padding:0;overflow:auto;flex:1}
+#list li{display:flex;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);cursor:pointer}
+#list .av{width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:600;flex:none}
+#list .tx{flex:1;min-width:0}
+#list .nm{font-weight:600}
+#list .last{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#list .dot{width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.empty{color:var(--mute);text-align:center;padding:40px 24px}
+#msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:4px}
+.b{max-width:78%;padding:8px 13px;border-radius:18px;white-space:pre-wrap;word-break:break-word}
+.b.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:5px}
+.b.th{align-self:flex-start;background:var(--theirs);border-bottom-left-radius:5px}
+.ts{font-size:.72rem;color:var(--mute);align-self:center;margin:6px 0 2px}
+#f{display:flex;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--bar)}
+#f button{background:var(--blue);color:#fff;border-radius:50%;width:38px;height:38px;padding:0;font-weight:700}
+#login{align-self:center;padding:24px;gap:12px;height:auto}
+#login h1{font-size:1.8rem;margin:0}
+#login p{margin:0;color:var(--mute)}
+.err{color:#d93025;min-height:1.4em}
+</style>
+</head>
+<body>
+
+<div class="view" id="login" hidden>
+  <h1>गोप्य च्याट</h1>
+  <p>तपाईंका म्यासेज फोनमै इन्क्रिप्ट हुन्छन्। सर्भरले पढ्न सक्दैन।</p>
+  <p>आफ्नो प्रयोगकर्ता नाम छान्नुस् (अंग्रेजी अक्षर, अंक वा _ , ३ देखि २० अक्षर)</p>
+  <form id="lf" class="row" style="border:0;padding:0"><input id="nm" autocapitalize="none" autocomplete="off" placeholder="उदाहरण: ram_01"><button style="background:var(--blue);color:#fff;border-radius:18px">सुरु गर्नुस्</button></form>
+  <p class="err" id="lerr"></p>
+</div>
+
+<div class="view" id="listView" hidden>
+  <header><h1 id="me">म्यासेज</h1><button id="wipe">मेटाउनुस्</button></header>
+  <form id="af" class="row"><input id="nu" autocapitalize="none" autocomplete="off" placeholder="साथीको प्रयोगकर्ता नाम"><button>थप्नुस्</button></form>
+  <ul id="list"></ul>
+</div>
+
+<div class="view" id="chatView" hidden>
+  <header><button id="back">‹ फर्कनुस्</button><h1 id="cn"></h1><button id="sf">सुरक्षा</button></header>
+  <div id="msgs"></div>
+  <form id="f"><input id="txt" autocomplete="off" placeholder="गोप्य म्यासेज"><button aria-label="पठाउनुस्">↑</button></form>
+</div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var enc=new TextEncoder(),dec=new TextDecoder();
+function b64(buf){var a=new Uint8Array(buf),s="";a.forEach(function(x){s+=String.fromCharCode(x)});return btoa(s)}
+function unb64(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+function idb(){return new Promise(function(r,j){var q=indexedDB.open("gopya",1);q.onupgradeneeded=function(){q.result.createObjectStore("k")};q.onsuccess=function(){r(q.result)};q.onerror=j})}
+async function idbGet(k){var d=await idb();return new Promise(function(r){var q=d.transaction("k").objectStore("k").get(k);q.onsuccess=function(){r(q.result)}})}
+async function idbSet(k,v){var d=await idb();return new Promise(function(r){var t=d.transaction("k","readwrite");t.objectStore("k").put(v,k);t.oncomplete=r})}
+
+var me=null,kp=null,ws=null,cur=null,keys={},pend={},chats={};
+try{me=JSON.parse(localStorage.getItem("g_me")||"null");chats=JSON.parse(localStorage.getItem("g_chats")||"{}")}catch(e){}
+function saveChats(){try{localStorage.setItem("g_chats",JSON.stringify(chats))}catch(e){}}
+function show(id){["login","listView","chatView"].forEach(function(v){$(v).hidden=v!==id})}
+
+async function ensureKeys(){
+  kp=await idbGet("kp");
+  if(!kp){
+    var k=await crypto.subtle.generateKey({name:"ECDH",namedCurve:"P-256"},false,["deriveKey"]);
+    kp={priv:k.privateKey,pub:b64(await crypto.subtle.exportKey("raw",k.publicKey))};
+    await idbSet("kp",kp);
+  }
+}
+function send(o){if(ws&&ws.readyState===1){ws.send(JSON.stringify(o));return true}return false}
+function connect(){
+  ws=new WebSocket((location.protocol==="https:"?"wss://":"ws://")+location.host);
+  ws.onopen=function(){send({t:"auth",user:me.user,pub:kp.pub,token:me.token})};
+  ws.onmessage=function(e){onMsg(JSON.parse(e.data))};
+  ws.onclose=function(){setTimeout(connect,2000)};
+}
+function onMsg(m){
+  if(m.t==="ok"){localStorage.setItem("g_me",JSON.stringify(me));$("me").textContent=me.user;show("listView");render()}
+  else if(m.t==="err"){
+    ws.onclose=null;ws.close();me=null;localStorage.removeItem("g_me");show("login");
+    $("lerr").textContent=m.e==="taken"?"यो नाम अरूले लिइसकेका छन्। अर्को नाम छान्नुस्।":"नाम मिलेन। अंग्रेजी अक्षर, अंक वा _ मात्र, ३ देखि २० अक्षर।";
+  }
+  else if(m.t==="key"){if(pend[m.user]){pend[m.user](m.pub);delete pend[m.user]}}
+  else if(m.t==="msg"){incoming(m)}
+}
+function getPub(u){
+  if(chats[u]&&chats[u].pub)return Promise.resolve(chats[u].pub);
+  return new Promise(function(r){pend[u]=r;if(!send({t:"key",user:u}))r(null);setTimeout(function(){if(pend[u]){delete pend[u];r(null)}},8000)});
+}
+async function sharedKey(u){
+  if(keys[u])return keys[u];
+  var pub=await getPub(u);if(!pub)throw new Error("nokey");
+  var pk=await crypto.subtle.importKey("raw",unb64(pub),{name:"ECDH",namedCurve:"P-256"},false,[]);
+  keys[u]=await crypto.subtle.deriveKey({name:"ECDH",public:pk},kp.priv,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+  return keys[u];
+}
+async function incoming(m){
+  var u=m.from,text;chats[u]=chats[u]||{msgs:[]};
+  try{
+    var pub=await getPub(u);if(!pub)throw 0;chats[u].pub=pub;
+    var k=await sharedKey(u),a=unb64(m.ct);
+    text=dec.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:a.slice(0,12)},k,a.slice(12)));
+  }catch(e){text="⚠ यो म्यासेज खोल्न सकिएन"}
+  chats[u].msgs.push({me:0,t:text,ts:m.ts});
+  if(cur!==u)chats[u].unread=(chats[u].unread||0)+1;
+  saveChats();render();
+}
+async function sendMsg(){
+  var t=$("txt").value.trim();if(!t||!cur)return;
+  try{
+    var k=await sharedKey(cur),iv=crypto.getRandomValues(new Uint8Array(12));
+    var ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},k,enc.encode(t)));
+    var all=new Uint8Array(12+ct.length);all.set(iv);all.set(ct,12);
+    if(!send({t:"msg",to:cur,ct:b64(all)})){alert("इन्टरनेट जडान छैन। केही बेरमा फेरि प्रयास गर्नुस्।");return}
+    chats[cur].msgs.push({me:1,t:t,ts:Date.now()});$("txt").value="";saveChats();render();
+  }catch(e){alert("म्यासेज पठाउन सकिएन।")}
+}
+function tm(ts){return new Date(ts).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}
+function render(){
+  var names=Object.keys(chats).sort(function(a,b){return last(b)-last(a)});
+  function last(u){var m=chats[u].msgs;return m.length?m[m.length-1].ts:0}
+  var ul=$("list");ul.innerHTML="";
+  if(!names.length){var e=document.createElement("li");e.className="empty";e.style.cursor="default";e.textContent="साथीको प्रयोगकर्ता नाम माथि राखेर च्याट सुरु गर्नुस्।";ul.appendChild(e)}
+  names.forEach(function(u){
+    var li=document.createElement("li"),av=document.createElement("div"),tx=document.createElement("div"),n=document.createElement("div"),l=document.createElement("div");
+    av.className="av";av.textContent=u[0].toUpperCase();tx.className="tx";n.className="nm";n.textContent=u;l.className="last";
+    var ms=chats[u].msgs;l.textContent=ms.length?ms[ms.length-1].t:"नयाँ च्याट";
+    tx.appendChild(n);tx.appendChild(l);li.appendChild(av);li.appendChild(tx);
+    if(chats[u].unread){var d=document.createElement("div");d.className="dot";li.appendChild(d)}
+    li.onclick=function(){openChat(u)};ul.appendChild(li);
+  });
+  if(cur){
+    var box=$("msgs");box.innerHTML="";
+    chats[cur].msgs.forEach(function(m,i){
+      var p=chats[cur].msgs[i-1];
+      if(!p||m.ts-p.ts>600000){var s=document.createElement("div");s.className="ts";s.textContent=tm(m.ts);box.appendChild(s)}
+      var b=document.createElement("div");b.className="b "+(m.me?"me":"th");b.textContent=m.t;box.appendChild(b);
+    });
+    box.scrollTop=box.scrollHeight;
+  }
+}
+function openChat(u){cur=u;chats[u].unread=0;saveChats();$("cn").textContent=u;show("chatView");render()}
+async function safety(){
+  var pub=chats[cur]&&chats[cur].pub;if(!pub)return;
+  var h=new Uint8Array(await crypto.subtle.digest("SHA-256",enc.encode([kp.pub,pub].sort().join(""))));
+  var g=[];for(var i=0;i<10;i+=2)g.push(String((h[i]*256+h[i+1])%10000).padStart(4,"0"));
+  alert(cur+" सँगको सुरक्षा नम्बर:\n\n"+g.join(" ")+"\n\nयो नम्बर दुवैको फोनमा उस्तै हुनुपर्छ। फोन कल वा भेटेर मिलाउनुस्। फरक भए यो च्याटमा गोप्य कुरा नपठाउनुस्।");
+}
+
+$("lf").onsubmit=async function(e){
+  e.preventDefault();var n=$("nm").value.trim().toLowerCase();
+  if(!/^[a-z0-9_]{3,20}$/.test(n)){$("lerr").textContent="नाम मिलेन। अंग्रेजी अक्षर, अंक वा _ मात्र, ३ देखि २० अक्षर।";return}
+  $("lerr").textContent="";
+  me={user:n,token:b64(crypto.getRandomValues(new Uint8Array(24)))};
+  await ensureKeys();connect();
+};
+$("af").onsubmit=async function(e){
+  e.preventDefault();var u=$("nu").value.trim().toLowerCase();if(!u||u===me.user)return;
+  if(!chats[u]){var pub=await getPub(u);if(!pub){alert("यो नाम भेटिएन। साथीले पहिले एप खोलेर नाम बनाउनुपर्छ।");return}chats[u]={msgs:[],pub:pub}}
+  $("nu").value="";saveChats();openChat(u);
+};
+$("f").onsubmit=function(e){e.preventDefault();sendMsg()};
+$("back").onclick=function(){cur=null;show("listView");render()};
+$("sf").onclick=safety;
+$("wipe").onclick=function(){if(confirm("यो फोनबाट सबै च्याट सधैंका लागि मेटाउने?")){chats={};saveChats();render()}};
+
+if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(function(){});
+if(!window.crypto||!crypto.subtle){show("login");$("lerr").textContent="यो ब्राउजरमा इन्क्रिप्सन चल्दैन। HTTPS ठेगानाबाट खोल्नुस्।"}
+else if(me){ensureKeys().then(function(){show("listView");$("me").textContent=me.user;render();connect()})}
+else show("login");
+})();
+</script>
+</body>
+</html>

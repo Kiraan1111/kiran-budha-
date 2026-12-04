@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f5f1">
+    <meta name="description" content="A modern ryokan in Higashiyama, Kyoto. Discover thoughtful rooms, seasonal kaiseki, and a quieter way to stay.">
+    <title>FUMEIKAN — A Modern Ryokan in Tokyo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="#home" aria-label="Fumeikan home">
+        <img src="assets/fumeikan-logo.png" alt="Fumeikan ryokan logo">
+      </a>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="#stay" data-i18n="nav.stay">Stay</a>
+        <a href="#rooms" data-i18n="nav.rooms">Rooms</a>
+        <a href="#dining" data-i18n="nav.dining">Dining</a>
+        <a href="#experiences" data-i18n="nav.experiences">Experiences</a>
+        <a href="#reviews" data-i18n="nav.reviews">Reviews</a>
+        <a class="nav-booking" href="#booking"><span data-i18n="nav.book">Book your stay</span> <span aria-hidden="true">↗</span></a>
+      </nav>
+      <div class="language-picker">
+        <label class="visually-hidden" for="lang-select">Select language</label>
+        <select id="lang-select" aria-label="Select language">
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+        </select>
+      </div>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">
+        <span></span><span></span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow eyebrow-light" data-i18n="hero.eyebrow">A QUIETER SIDE OF KYOTO</p>
+          <h1 data-i18n="hero.title">A modern ryokan,<br>quietly immersive.</h1>
+          <p class="hero-description" data-i18n="hero.description">Minimal design, warm hospitality, and seasonal kaiseki—steps away from nature.</p>
+          <form class="hero-search" id="availability-search">
+            <label class="visually-hidden" for="hero-dates" data-i18n="hero.searchLabel">Your travel dates</label>
+            <input id="hero-dates" type="text" placeholder="Search dates, guests, room type" data-i18n-placeholder="hero.searchPlaceholder" autocomplete="off">
+            <button type="submit" aria-label="Check availability" data-i18n-aria="hero.searchButtonAria">↗</button>
+          </form>
+          <div class="hero-actions">
+            <a class="button button-light" href="#rooms" data-i18n="hero.viewRooms">View rooms</a>
+            <a class="button button-dark" href="#booking" data-i18n="hero.checkAvailability">Check availability</a>
+          </div>
+          <div class="hero-tags" aria-label="Highlights">
+            <span data-i18n="hero.tag.stay">Stay</span><span data-i18n="hero.tag.explore">Explore</span><span data-i18n="hero.tag.unwind">Unwind</span>
+          </div>
+        </div>
+        <div class="hero-image image-frame">
+          <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&amp;fit=crop&amp;w=1500&amp;q=85" alt="Traditional Japanese architecture glowing at dusk in Kyoto">
+          <span class="image-caption">Higashiyama, Kyoto · Since 1928</span>
+        </div>
+      </section>
+
+      <section class="section featured" id="rooms">
+        <div class="featured-photo image-frame">
+          <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="A beautifully presented Japanese seasonal meal">
+          <span class="image-caption">A taste of the season</span>
+        </div>
+        <div class="featured-content">
+          <div class="section-heading">
+            <p class="eyebrow" data-i18n="rooms.eyebrow">ROOMS &amp; RATES</p>
+            <h2 data-i18n="rooms.heading">Featured stays</h2>
+            <p data-i18n="rooms.copy">Curated rooms designed with tatami calm and contemporary comfort.</p>
+          </div>
+          <div class="featured-actions">
+            <a class="button button-outline" href="#booking" data-i18n="rooms.compare">Compare plans</a>
+            <a class="button button-dark" href="#booking" data-i18n="rooms.all">See all rooms</a>
+          </div>
+          <div class="room-grid">
+            <article class="room-card">
+              <a class="room-image" href="#booking">
+                <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Warm private suite with a garden view" loading="lazy">
+                <span class="room-label">BEST SELLER</span>
+              </a>
+              <div class="room-info"><h3>Shinrin Suite <span>(Private Bath)</span></h3><p>From <strong>¥68,000</strong> / night</p><div class="amenity-icons" aria-label="Garden, private bath, breakfast included"><span>⌂</span><span>♨</span><span>🍵</span></div></div>
+            </article>
+            <article class="room-card">
+              <a class="room-image" href="#booking">
+                <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Sunlit room opening onto a green garden" loading="lazy">
+                <span class="room-label">GARDEN VIEW</span>
+              </a>
+              <div class="room-info"><h3>Bamboo View Corner Suite</h3><p>From <strong>¥74,000</strong> / night</p><div class="amenity-icons" aria-label="Garden, private bath, breakfast included"><span>⌂</span><span>♨</span><span>🍵</span></div></div>
+            </article>
+            <article class="room-card">
+              <a class="room-image" href="#booking">
+                <img src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Quiet modern Japanese guest room" loading="lazy">
+                <span class="room-label">COUPLES &amp; FRIENDS</span>
+              </a>
+              <div class="room-info"><h3>Kumo Twin Modern Room</h3><p>From <strong>¥52,000</strong> / night</p><div class="amenity-icons" aria-label="Twin beds, private bath, breakfast included"><span>⌂</span><span>♨</span><span>🍵</span></div></div>
+            </article>
+            <article class="room-card">
+              <a class="room-image" href="#booking">
+                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Minimal tatami room with traditional details" loading="lazy">
+                <span class="room-label">TRADITIONAL</span>
+              </a>
+              <div class="room-info"><h3>Tsuki Standard Tatami</h3><p>From <strong>¥45,000</strong> / night</p><div class="amenity-icons" aria-label="Tatami, private bath, breakfast included"><span>⌂</span><span>♨</span><span>🍵</span></div></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section layers" id="stay">
+        <div class="layers-heading">
+          <div><p class="eyebrow" data-i18n="stay.eyebrow">THOUGHTFUL BY DESIGN</p><h2 data-i18n="stay.heading">Your stay, designed in layers.</h2><p data-i18n="stay.copy">From check-in to bedtime—every detail feels intentional and effortless.</p></div>
+          <div class="layers-strip image-frame">
+            <img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&amp;fit=crop&amp;w=1100&amp;q=80" alt="A peaceful Japanese garden and traditional interiors" loading="lazy">
+          </div>
+        </div>
+        <div class="experience-grid" id="experiences">
+          <article class="experience-card">
+            <img src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="A welcoming traditional inn interior" loading="lazy">
+            <div><p class="eyebrow" data-i18n="stay.arrival.label">01 / ARRIVAL</p><h3 data-i18n="stay.arrival.title">Check-in at Your Pace</h3><p data-i18n="stay.arrival.text">A quiet tea greeting and a guided overview of your room—designed for a calm arrival.</p><span class="tag" data-i18n="stay.arrival.tag1">Flexible</span><span class="tag" data-i18n="stay.arrival.tag2">Guided</span><small>● &nbsp; FUMEIKAN Concierge</small></div>
+          </article>
+          <article class="experience-card" id="dining">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="Fresh seasonal ingredients thoughtfully arranged" loading="lazy">
+            <div><p class="eyebrow" data-i18n="stay.table.label">02 / AT THE TABLE</p><h3 data-i18n="stay.table.title">Seasonal Kaiseki</h3><p data-i18n="stay.table.text">Chef-led courses featuring local ingredients, plating that feels both minimal and expressive.</p><span class="tag" data-i18n="stay.table.tag1">Local</span><span class="tag" data-i18n="stay.table.tag2">Seasonal</span></div>
+          </article>
+          <article class="experience-card">
+            <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="A peaceful private Japanese soaking bath" loading="lazy">
+            <div><p class="eyebrow" data-i18n="stay.slow.label">03 / SLOW DOWN</p><h3 data-i18n="stay.slow.title">Onsen &amp; Private Soaks</h3><p data-i18n="stay.slow.text">Warmth, clean design, and gentle lighting, plus select rooms with private bathing options.</p><span class="tag" data-i18n="stay.slow.tag1">Onsen</span><span class="tag" data-i18n="stay.slow.tag2">Private</span></div>
+          </article>
+          <article class="experience-card">
+            <img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="A Kyoto street at twilight" loading="lazy">
+            <div><p class="eyebrow" data-i18n="stay.out.label">04 / OUT &amp; ABOUT</p><h3 data-i18n="stay.out.title">Gentle Experiences</h3><p data-i18n="stay.out.text">Tea, lantern walks, river air. Daily offerings that balance culture and comfort—choose what fits your mood.</p><span class="tag" data-i18n="stay.out.tag1">Tea Ritual</span><span class="tag" data-i18n="stay.out.tag2">Art Walk</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section reviews" id="reviews">
+        <div class="reviews-intro">
+          <p class="eyebrow" data-i18n="reviews.eyebrow">KIND WORDS</p>
+          <h2 data-i18n="reviews.heading">Guest reviews</h2>
+          <p data-i18n="reviews.copy">Loved for atmosphere, food, and attentive service—verified stays.</p>
+          <div class="review-actions"><a class="button button-outline" href="#booking" data-i18n="reviews.leave">Leave a review</a><button class="button button-dark" id="reviews-toggle" type="button" aria-expanded="false" data-i18n="reviews.more">Read more</button></div>
+        </div>
+        <div class="review-grid">
+          <article class="review-card"><div class="review-top"><span class="avatar">Y</span><span>Yuki S.</span><span class="stars">★★★★★</span></div><p data-i18n="reviews.one">The kaiseki was stunning—modern plating but deeply traditional flavors. The room was a little haven.</p><div class="review-meta">★ &nbsp; 🍵 &nbsp; ▣</div></article>
+          <article class="review-card"><div class="review-top"><span class="avatar">A</span><span>Alex R.</span><span class="stars">★★★★★</span></div><p data-i18n="reviews.two">Beautiful lighting and thoughtful amenities. Our private bath was the perfect end to each day.</p><div class="review-meta">★ &nbsp; 🍵 &nbsp; ▣</div></article>
+          <article class="review-card"><div class="review-top"><span class="avatar">M</span><span>Mei T.</span><span class="stars">★★★★★</span></div><p data-i18n="reviews.three">Check-in was effortless, and the staff explained everything without rushing. A truly restful stay.</p><div class="review-meta">★ &nbsp; 🍵 &nbsp; ▣</div></article>
+          <article class="review-card"><div class="review-top"><span class="avatar">D</span><span>Daniel K.</span><span class="stars">★★★★★</span></div><p data-i18n="reviews.four">A great balance of contemporary design and ryokan warmth. Quiet nights, lovely mornings.</p><div class="review-meta">★ &nbsp; 🍵 &nbsp; ▣</div></article>
+          <article class="review-card review-extra"><div class="review-top"><span class="avatar">N</span><span>Nora P.</span><span class="stars">★★★★★</span></div><p data-i18n="reviews.five">Every detail felt considered, from the tea on arrival to the view over the garden.</p><div class="review-meta">★ &nbsp; 🍵 &nbsp; ▣</div></article>
+          <article class="review-card review-extra"><div class="review-top"><span class="avatar">J</span><span>James W.</span><span class="stars">★★★★★</span></div><p data-i18n="reviews.six">We came to slow down, and FUMEIKAN made that feel wonderfully easy.</p><div class="review-meta">★ &nbsp; 🍵 &nbsp; ▣</div></article>
+        </div>
+      </section>
+
+      <section class="section inclusions">
+        <div class="inclusions-photo image-frame">
+          <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Guest enjoying a quiet moment in a traditional Japanese room" loading="lazy">
+        </div>
+        <div class="inclusions-content">
+          <p class="eyebrow" data-i18n="included.eyebrow">A LITTLE MORE, INCLUDED</p>
+          <h2 data-i18n="included.heading">What’s included</h2>
+          <p data-i18n="included.copy">Everything you need for a comfortable, modern ryokan experience.</p>
+          <div class="inclusion-grid">
+            <article><span class="inclusion-icon">🍚</span><h3 data-i18n="included.dinnerTitle">Dinner: Kaiseki</h3><p data-i18n="included.dinnerCopy">Seasonal course</p></article>
+            <article><span class="inclusion-icon">🥢</span><h3 data-i18n="included.breakfastTitle">Breakfast</h3><p data-i18n="included.breakfastCopy">Traditional Japanese set</p></article>
+            <article><span class="inclusion-icon">♨️</span><h3 data-i18n="included.vegTitle">Vegetarian options available</h3><p data-i18n="included.vegCopy">Just let us know</p></article>
+            <article><span class="inclusion-icon">🍵</span><h3 data-i18n="included.teaTitle">Tea set &amp; amenities</h3><p data-i18n="included.teaCopy">Thoughtful essentials</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="quote-band" aria-label="Our philosophy">
+        <p data-i18n="quote.text">“A contemporary ryokan that respects tradition—crafted for quiet luxury, seasonal flavor, and warm hospitality.”</p>
+        <span data-i18n="quote.mark">— THE FUMEIKAN WAY —</span>
+      </section>
+
+      <section class="section booking" id="booking">
+        <div class="booking-heading">
+          <div><p class="eyebrow" data-i18n="booking.heroEyebrow">LET US PLAN YOUR STAY</p><h2 data-i18n="booking.heroHeading">Request a booking quote</h2><p data-i18n="booking.heroCopy">Tell us your dates and preferences. We’ll confirm room availability and dietary needs.</p></div>
+          <div class="booking-stamp" aria-hidden="true"><span>静</span><small data-i18n="booking.stamp">STAY AWHILE</small></div>
+        </div>
+        <form class="booking-form" id="booking-form">
+        <div class="field"><label for="checkin" data-i18n="booking.checkin">Check-in date</label><input id="checkin" name="checkin" type="date" required><small data-i18n="booking.flexible">Flexible? Add a note below.</small></div>
+        <div class="field"><label for="checkout" data-i18n="booking.checkout">Check-out date</label><input id="checkout" name="checkout" type="date" required></div>
+        <div class="field"><label for="guests" data-i18n="booking.guests">Guests</label><input id="guests" name="guests" type="number" min="1" max="12" placeholder="e.g. 2 adults" data-i18n-placeholder="booking.guestsPlaceholder" required><small data-i18n="booking.childrenPolicy">Children policy available on request.</small></div>
+        <div class="field"><label for="room" data-i18n="booking.room">Room preference</label><select id="room" name="room"><option value="" data-i18n="booking.anyRoom">Any room</option><option>Shinrin Suite (Private Bath)</option><option>Bamboo View Corner Suite</option><option>Kumo Twin Modern Room</option><option>Tsuki Standard Tatami</option></select></div>
+        <div class="field"><label for="dietary" data-i18n="booking.dietary">Dietary preference</label><input id="dietary" name="dietary" type="text" placeholder="e.g. Vegetarian, allergies" data-i18n-placeholder="booking.dietaryPlaceholder"><small data-i18n="booking.dietaryNote">We’ll adjust kaiseki if possible.</small></div>
+        <div class="field"><label for="email" data-i18n="booking.email">Contact email</label><input id="email" name="email" type="email" placeholder="you@example.com" data-i18n-placeholder="booking.emailPlaceholder" required></div>
+        <div class="field field-full"><label for="notes" data-i18n="booking.notes">Anything else we should know? <span>(optional)</span></label><textarea id="notes" name="notes" rows="3" placeholder="A special occasion, accessibility needs, or a question..." data-i18n-placeholder="booking.notesPlaceholder"></textarea></div>
+        <div class="form-actions"><button class="button button-outline" type="reset" data-i18n="booking.reset">Reset</button><button class="button button-dark" type="submit"><span data-i18n="booking.submit">Send request</span> <span aria-hidden="true">↗</span></button></div>
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="location" aria-label="Location">
+        <div class="map-container">
+          <iframe
+            title="Map showing 3 Chome-23-16 Hongo, Bunkyo City, Tokyo 113-0033"
+            src="https://maps.google.com/maps?q=3+Chome-23-16+Hongo,+Bunkyo+City,+Tokyo+113-0033&amp;output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="location-info">
+          <p data-i18n="location.text">Located at 3 Chome-23-16 Hongo, Bunkyo City, Tokyo 113-0033.</p>
+          <a href="https://maps.google.com/?q=3+Chome-23-16+Hongo,+Bunkyo+City,+Tokyo+113-0033" target="_blank" rel="noreferrer"><span data-i18n="location.link">Explore the neighborhood</span> <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="footer-brand" href="#home"><span class="wordmark-jp">旅館 楓明館</span><span>FUMEIKAN <small data-i18n="footer.tagline">Modern Ryokan</small></span></a>
+      <div class="footer-details"><span data-i18n="footer.hours">Hours: 09:00–20:00 (Front desk)</span><span data-i18n="footer.address">Address: 3 Chome-23-16 Hongo, Bunkyo City, Tokyo 113-0033</span><span data-i18n="footer.phone">Phone: 0120160350</span><a href="mailto:stay@fumeikan.example"><span data-i18n="footer.emailLabel">Email:</span> stay@fumeikan.example</a><span data-i18n="footer.copyright">© 2026 FUMEIKAN. All rights reserved.</span></div>
+      <a class="footer-social" href="https://www.instagram.com/sagunyakkharai/" target="_blank" rel="noopener noreferrer" aria-label="Visit Instagram profile @sagunyakkharai">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.7"/>
+          <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/>
+          <circle cx="17.5" cy="6.8" r="1" fill="currentColor"/>
+        </svg>
+      </a>
+      <a class="back-top" href="#home" aria-label="Back to top">↑</a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiran Sweets</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body onload="openSection('menu')">
+<div class="app-wrapper">
+  <div class="phone-frame">
+    <div class="screen-notch"></div>
+
+    <div class="top-bar" data-open="11:00" data-close="23:00">
+      <div class="header-time" id="headerTime">24:15</div>
+      <div class="header-note">opens 11:00 · closes 23:00</div>
+      <div class="open-status closed" id="openStatus">Closed</div>
+    </div>
+
+    <div class="page-header">
+      <div class="page-title">SWEETS MENU</div>
+      <div class="page-subtitle">24:15 — 今日を頑張った自分への、小さなご褒美。</div>
+      <div class="page-description">真夜中にだけ現れる、移動式の夜パフェ専門店。</div>
+    </div>
+
+    <div class="nav">
+      <button class="nav-btn active" onclick="openSection('menu')">Menu</button>
+      <button class="nav-btn" onclick="openSection('about')">About</button>
+      <button class="nav-btn" onclick="openSection('location')">Location</button>
+      <button class="nav-btn" onclick="openSection('insta')">Instagram</button>
+    </div>
+
+    <div class="section active" id="menu">
+      <div class="card featured-card">
+        <img src="porject/kiran1.jpeg" alt="桜舞う、春の夜の夢">
+        <div class="featured-copy">
+          <div class="featured-copy-text">
+            <div class="featured-title">桜舞う、春の夜の夢</div>
+            <div class="featured-subtitle">Today's Special</div>
+          </div>
+          <div class="card-price">1200円</div>
+        </div>
+      </div>
+      <div class="cards-grid">
+        <div class="card">
+          <img src="porject/2.jpeg" alt="月夜のイチジクとキャラメル">
+          <div class="card-copy">
+            <div>
+              <div class="card-name">月夜のイチジクとキャラメル</div>
+            </div>
+            <div class="card-price">800円</div>
+          </div>
+        </div>
+        <div class="card">
+          <img src="porject/3.jpeg" alt="苺とピスタチオの夜更かしパフェ">
+          <div class="card-copy">
+            <div>
+              <div class="card-name">苺とピスタチオの夜更かしパフェ</div>
+            </div>
+            <div class="card-price">600円</div>
+          </div>
+        </div>
+      </div>
+</div>
+
+<div id="about" class="section">
+  <h2>店主からのメッセージ</h2>
+  <p>夜中にふと甘いものが食べたくなった時。コンビニじゃなくて、少しだけ特別なものが欲しい。そんなあなたの夜に寄り添いたくて、キッチンカーを走らせています。</p>
+</div>
+
+<div id="location" class="section">
+  <h2>LOCATION</h2>
+  <div class="location-card">
+    <div class="location-text">渋谷区宇田川町1-1<br>Open 11:00 - 23:00</div>
+    <div class="map-container">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3240.06112199345!2d139.6977413152582!3d35.6591086801994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188b5625cc60c5%3A0x38f90f4b7509571f!2sShibuya%20Station!5e0!3m2!1sen!2sjp!4v1700000000000!5m2!1sen!2sjp"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </div>
+  </div>
+</div>
+
+<div id="insta" class="section">
+  <h2>Instagram</h2>
+  <div class="insta-card">
+    <p>最新のスイーツ写真、イベント情報はInstagramでチェック。</p>
+    <a class="insta-link" href="https://instagram.com/kiran_sweets" target="_blank">
+      <span class="insta-logo" aria-hidden="true"></span>
+      @kiran_sweets
+    </a>
+  </div>
+</div>
+
+<div id="contact" class="section">
+  <h2>CONTACT</h2>
+  <div class="contact-card">
+    <p>contact : 090000000</p>
+    <p>予約・お問い合わせはこちらまで。</p>
+  </div>
+</div>
+  </div>
+</div>
+
+<script src="javascript.js"></script>
+</body>
+</html>
