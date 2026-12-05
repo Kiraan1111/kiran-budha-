@@ -5,16 +5,21 @@ function openSection(id) {
   const buttons = document.querySelectorAll('.nav-btn');
   buttons.forEach(btn => btn.classList.remove('active'));
 
-  document.getElementById(id).classList.add('active');
-  document.querySelectorAll(`.nav-btn[onclick*="${id}"]`).forEach(btn => btn.classList.add('active'));
+  const section = document.getElementById(id);
+  if (section) section.classList.add('active');
+  document.querySelector(`.nav-btn[data-section="${id}"]`)?.classList.add('active');
 }
+
+document.querySelectorAll('.nav-btn[data-section]').forEach(button => {
+  button.addEventListener('click', () => openSection(button.dataset.section));
+});
+
+openSection('menu');
 
 function parseHM(str) {
   const parts = String(str).split(':').map(s => parseInt(s, 10));
   return { h: parts[0] || 0, m: parts[1] || 0 };
 }
-
-function pad(n) { return n < 10 ? '0' + n : n; }
 
 function updateStatus() {
   const topBar = document.querySelector('.top-bar');
@@ -46,21 +51,13 @@ function updateStatus() {
     statusEl.classList.toggle('closed', !isOpen);
   }
 
-  // update header time display
-  const headerTime = document.getElementById('headerTime');
-  if (headerTime) {
-    headerTime.textContent = pad(now.getHours()) + ':' + pad(now.getMinutes());
-  }
 }
 
 window.addEventListener('load', () => {
-  // Enforce fixed schedule: open 11:00, close 23:00
   const topBar = document.querySelector('.top-bar');
   if (topBar) {
     topBar.setAttribute('data-open', '11:00');
     topBar.setAttribute('data-close', '23:00');
-    const note = topBar.querySelector('.header-note');
-    if (note) note.textContent = 'opens 11:00 · closes 23:00';
   }
 
   updateStatus();

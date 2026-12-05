@@ -1,9 +1,0 @@
-{
-  "name": "गोप्य च्याट",
-  "short_name": "गोप्य",
-  "start_url": "/",
-  "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#0b84fe",
-  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
-}

@@ -34,10 +34,13 @@ section h2{font-size:2rem;margin-bottom:1.5rem}
 .skills{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem;align-content:flex-start}
 .skills li{border:1px solid var(--line);background:var(--surface);padding:.3rem .8rem;border-radius:99px;font-size:.95rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.25rem}
-.card{display:flex;flex-direction:column;justify-content:space-between;min-height:15.5rem;background:linear-gradient(180deg,rgba(10,21,31,.96),rgba(13,28,39,.94));border:1px solid rgba(143,176,201,.22);border-radius:12px;padding:1.35rem 1.2rem 1.15rem;text-align:left;font:inherit;color:var(--on-sea);cursor:pointer;box-shadow:0 18px 36px rgba(11,20,29,.15);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.card{display:flex;flex-direction:column;justify-content:flex-start;min-height:0;padding:0;overflow:hidden;background:linear-gradient(180deg,rgba(10,21,31,.96),rgba(13,28,39,.94));border:1px solid rgba(143,176,201,.22);border-radius:12px;text-align:left;font:inherit;color:var(--on-sea);cursor:pointer;box-shadow:0 18px 36px rgba(11,20,29,.15);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
 .card:hover{border-color:rgba(127,205,255,.7);transform:translateY(-3px);box-shadow:0 22px 38px rgba(11,20,29,.22)}
-.card h3{font-size:1.8rem;line-height:1.18;margin-bottom:.85rem;font-weight:700;color:#f4f8fb}
-.card p{margin:0;color:rgba(222,233,240,.8);font-size:.97rem;line-height:1.7;min-height:4.5rem}
+.project-card-image{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#17232f;transition:transform .35s ease}
+.card:hover .project-card-image{transform:scale(1.035)}
+.project-card-content{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:1.1rem 1.15rem 1.15rem}
+.card h3{font-size:1.55rem;line-height:1.18;margin:0 0 .55rem;font-weight:700;color:#f4f8fb}
+.card p{margin:0;color:rgba(222,233,240,.8);font-size:.92rem;line-height:1.6;min-height:4.5rem}
 .tag{display:inline-block;margin-top:1.2rem;color:#8ed1ff;font-weight:700;font-size:.9rem;letter-spacing:.02em}
 .card .tag::after{content:" →";display:inline-block;margin-left:.2rem}
 .card:nth-child(2) h3{font-size:1.6rem}

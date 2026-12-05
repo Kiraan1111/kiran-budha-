@@ -1,0 +1,4 @@
+node_modules/
+funkee.db
+funkee.db-shm
+funkee.db-wal

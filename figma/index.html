@@ -3,47 +3,53 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kiran Sweets</title>
+<title>24:15 — Night Parfait</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body onload="openSection('menu')">
-<div class="app-wrapper">
+<body>
+<a class="back-link" href="../index.html" aria-label="ポートフォリオに戻る">← Portfolio</a>
+<div class="app-shell">
   <div class="phone-frame">
-    <div class="screen-notch"></div>
-
     <div class="top-bar" data-open="11:00" data-close="23:00">
-      <div class="header-time" id="headerTime">24:15</div>
-      <div class="header-note">opens 11:00 · closes 23:00</div>
-      <div class="open-status closed" id="openStatus">Closed</div>
+      <div class="brand">
+        <img class="brand-mark" src="../img/3.jpeg" alt="24:15 Night Parfait">
+        <div class="brand-copy">
+          <span class="brand-name">24:15</span>
+          <span class="header-time">NIGHT PARFAIT</span>
+        </div>
+      </div>
+      <div class="store-status">
+        <div class="open-status closed" id="openStatus">Closed</div>
+      </div>
     </div>
 
     <div class="page-header">
-      <div class="page-title">SWEETS MENU</div>
-      <div class="page-subtitle">24:15 — 今日を頑張った自分への、小さなご褒美。</div>
-      <div class="page-description">真夜中にだけ現れる、移動式の夜パフェ専門店。</div>
+      <p class="eyebrow">Sweets menu</p>
+      <h1 class="page-title">夜の甘い時間。</h1>
+      <p class="page-description">今日は頑張った自分への、小さなご褒美。季節のフルーツと贅沢なパフェをお届けします。</p>
     </div>
 
     <div class="nav">
-      <button class="nav-btn active" onclick="openSection('menu')">Menu</button>
-      <button class="nav-btn" onclick="openSection('about')">About</button>
-      <button class="nav-btn" onclick="openSection('location')">Location</button>
-      <button class="nav-btn" onclick="openSection('insta')">Instagram</button>
+      <button class="nav-btn active" type="button" data-section="menu">Menu</button>
+      <button class="nav-btn" type="button" data-section="about">About</button>
+      <button class="nav-btn" type="button" data-section="location">Location</button>
+      <button class="nav-btn" type="button" data-section="insta">Instagram</button>
     </div>
 
     <div class="section active" id="menu">
       <div class="card featured-card">
-        <img src="porject/kiran1.jpeg" alt="桜舞う、春の夜の夢">
+        <img src="../img/3.jpeg" alt="苺とピスタチオの夜更かしパフェ" loading="eager">
         <div class="featured-copy">
           <div class="featured-copy-text">
-            <div class="featured-title">桜舞う、春の夜の夢</div>
-            <div class="featured-subtitle">Today's Special</div>
+            <div class="featured-title">苺とピスタチオの夜更かしパフェ</div>
           </div>
-          <div class="card-price">1200円</div>
+          <div class="card-price">600円</div>
         </div>
+        <div class="featured-subtitle">Today's Special</div>
       </div>
       <div class="cards-grid">
         <div class="card">
-          <img src="porject/2.jpeg" alt="月夜のイチジクとキャラメル">
+          <img src="../img/2.jpeg" alt="月夜のイチジクとキャラメル" loading="eager">
           <div class="card-copy">
             <div>
               <div class="card-name">月夜のイチジクとキャラメル</div>
@@ -52,12 +58,12 @@
           </div>
         </div>
         <div class="card">
-          <img src="porject/3.jpeg" alt="苺とピスタチオの夜更かしパフェ">
+          <img src="../img/kiran1.jpeg" alt="桜舞う、春の夜の夢" loading="eager">
           <div class="card-copy">
             <div>
-              <div class="card-name">苺とピスタチオの夜更かしパフェ</div>
+              <div class="card-name">桜舞う、春の夜の夢</div>
             </div>
-            <div class="card-price">600円</div>
+            <div class="card-price">1200円</div>
           </div>
         </div>
       </div>
@@ -65,7 +71,9 @@
 
 <div id="about" class="section">
   <h2>店主からのメッセージ</h2>
-  <p>夜中にふと甘いものが食べたくなった時。コンビニじゃなくて、少しだけ特別なものが欲しい。そんなあなたの夜に寄り添いたくて、キッチンカーを走らせています。</p>
+  <div class="about-card">
+    <p>甘いものが食べたい夜でも、コンビニでは物足りない。旬の果物と丁寧に作ったスイーツで、今日をやり切った自分へ贈るひとときを届けます。</p>
+  </div>
 </div>
 
 <div id="location" class="section">
@@ -85,9 +93,9 @@
   <h2>Instagram</h2>
   <div class="insta-card">
     <p>最新のスイーツ写真、イベント情報はInstagramでチェック。</p>
-    <a class="insta-link" href="https://instagram.com/kiran_sweets" target="_blank">
+    <a class="insta-link" href="https://www.instagram.com/3tytwo/" target="_blank" rel="noopener noreferrer">
       <span class="insta-logo" aria-hidden="true"></span>
-      @kiran_sweets
+      @3tytwo
     </a>
   </div>
 </div>

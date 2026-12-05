@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <!-- Basic -->
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <!-- Mobile Metas -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <!-- Site Metas -->
+  <meta name="keywords" content="" />
+  <meta name="description" content="" />
+  <meta name="author" content="" />
+  <link rel="shortcut icon" href="images/favicon.png" type="image/png" />
+
+  <title>Funkee</title>
+
+  <!-- bootstrap core css -->
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+
+  <!-- owl slider stylesheet -->
+  <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+  <!-- nice select -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/css/nice-select.min.css" integrity="sha512-CruCP+TD3yXzlvvijET8wV5WxxEh5H8P4cmz0RFbKK6FlZ2sYl3AEsKlLPHbniXKSrDdFewhbmBK5skbdsASbQ==" crossorigin="anonymous" />
+  <!-- font awesome style -->
+  <link href="css/font-awesome.min.css" rel="stylesheet" />
+
+  <!-- Custom styles for this template -->
+  <link href="css/style.css" rel="stylesheet" />
+  <!-- responsive style -->
+  <link href="css/responsive.css" rel="stylesheet" />
+</head>
+
+<body class="sub_page">
+
+  <div class="hero_area">
+    <div class="bg-box">
+      <img src="images/hero-bg.jpg" alt="" />
+    </div>
+    <!-- header section starts -->
+    <header class="header_section">
+      <div class="container">
+        <nav class="navbar navbar-expand-lg custom_nav-container">
+          <a class="navbar-brand" href="index.html">
+            <span>
+              Funkee
+            </span>
+          </a>
+
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class=""></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav">
+              <li class="nav-item">
+                <a class="nav-link" href="index.html">ホーム</a>
+              </li>
+              <li class="nav-item active">
+                <a class="nav-link" href="menu.html">メニュー <span class="sr-only">(現在のページ)</span></a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="about.html">当店について</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="book.html">席を予約する</a>
+              </li>
+            </ul>
+            <div class="user_option">
+              <a class="cart_link" href="#" data-toggle="modal" data-target="#cartModal">
+                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 456.029 456.029" style="enable-background:new 0 0 456.029 456.029;" xml:space="preserve">
+                  <g>
+                    <g>
+                      <path d="M345.6,338.862c-29.184,0-53.248,23.552-53.248,53.248c0,29.184,23.552,53.248,53.248,53.248
+                   c29.184,0,53.248-23.552,53.248-53.248C398.336,362.926,374.784,338.862,345.6,338.862z" />
+                    </g>
+                  </g>
+                  <g>
+                    <g>
+                      <path d="M439.296,84.91c-1.024,0-2.56-0.512-4.096-0.512H112.64l-5.12-34.304C104.448,27.566,84.992,10.67,61.952,10.67H20.48
+                   C9.216,10.67,0,19.886,0,31.15c0,11.264,9.216,20.48,20.48,20.48h41.472c2.56,0,4.608,2.048,5.12,4.608l31.744,216.064
+                   c4.096,27.136,27.648,47.616,55.296,47.616h212.992c26.624,0,49.664-18.944,55.296-45.056l33.28-166.4
+                   C457.728,97.71,450.56,86.958,439.296,84.91z" />
+                    </g>
+                  </g>
+                  <g>
+                    <g>
+                      <path d="M215.04,389.55c-1.024-28.16-24.576-50.688-52.736-50.688c-29.696,1.536-52.224,26.112-51.2,55.296
+                   c1.024,28.16,24.064,50.688,52.224,50.688h1.024C193.536,443.31,216.576,418.734,215.04,389.55z" />
+                    </g>
+                  </g>
+                </svg>
+                <span id="cart-count" class="badge badge-warning ml-1">0</span>
+              </a>
+              <a href="#" class="order_online" data-toggle="modal" data-target="#orderModal">
+                オンライン注文
+              </a>
+              <span class="store-status" data-store-status role="status" aria-live="polite">営業時間を確認中...</span>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <!-- end header section -->
+  </div>
+
+  <!-- food section -->
+  <section class="food_section layout_padding-bottom">
+    <div class="container">
+      <div class="heading_container heading_center">
+        <h2>
+          メニュー一覧
+        </h2>
+        <p>焼きたてピザ、こだわりバーガー、パスタ、サイドメニュー、ドリンクをお楽しみください。</p>
+      </div>
+
+      <ul class="filters_menu">
+        <li class="active" data-filter="*">すべて</li>
+        <li data-filter=".burger">バーガー</li>
+        <li data-filter=".pizza">ピザ</li>
+        <li data-filter=".pasta">パスタ</li>
+        <li data-filter=".side">サイド</li>
+        <li data-filter=".drink">ドリンク</li>
+      </ul>
+
+      <div class="filters-content">
+        <div class="row grid">
+          <div class="col-sm-6 col-lg-4 all pizza">
+            <div class="box">
+              <div>
+                <div class="img-box">
+                  <img src="images/f1.png" alt="" />
+                </div>
+                <div class="detail-box">
+                  <h5>
+                    デリシャスピザ
+                  </h5>
+                  <p>
+                    手伸ばしで香ばしく焼き上げた生地に、甘みのあるトマトソース、とろけるフレッシュモッツァレラ、香り豊かなバジル、エキストラバージンオリーブオイルを合わせた定番ピザです。
+                  </p>
+                  <div class="options">
+                    <h6>
+                      1000円
+                    </h6>
+                    <a href="#" class="add-to-cart-btn" data-id="pizza-20" data-name="デリシャスピザ（クラシック）" data-price="1000">
+                      <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 456.029 456.029" style="enable-background:new 0 0 456.029 456.029;" xml:space="preserve">
+                        <g>
+                          <g>
+                            <path d="M345.6,338.862c-29.184,0-53.248,23.552-53.248,53.248c0,29.184,23.552,53.248,53.248,53.248
+                         c29.184,0,53.248-23.552,53.248-53.248C398.336,362.926,374.784,338.862,345.6,338.862z" />
+                          </g>
+                        </g>
+                        <g>
+                          <g>
+                            <path d="M439.296,84.91c-1.024,0-2.56-0.512-4.096-0.512H112.64l-5.12-34.304C104.448,27.566,84.992,10.67,61.952,10.67H20.48
+                         C9.216,10.67,0,19.886,0,31.15c0,11.264,9.216,20.48,20.48,20.48h41.472c2.56,0,4.608,2.048,5.12,4.608l31.744,216.064
+                         c4.096,27.136,27.648,47.616,55.296,47.616h212.992c26.624,0,49.664-18.944,55.296-45.056l33.28-166.4
+                         C457.728,97.71,450.56,86.958,439.296,84.91z" />
+                          </g>
+                        </g>
+                        <g>
+                          <g>
+                            <path d="M215.04,389.55c-1.024-28.16-24.576-50.688-52.736-50.688c-29.696,1.536-52.224,26.112-51.2,55.296
+                         c1.024,28.16,24.064,50.688,52.224,50.688h1.024C193.536,443.31,216.576,418.734,215.04,389.55z" />
+                          </g>
+                        </g>
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 all burger">
+            <div class="box">
+              <div>
+                <div class="img-box">
+                  <img src="images/f2.png" alt="" />
+                </div>
+                <div class="detail-box">
+                  <h5>
+                    デリシャスバーガー
+                  </h5>
+                  <p>
+                    ジューシーなビーフパティに厚切りカリカリベーコンととろけるチェダーチーズを重ね、艶やかなセサミバンズで挟んだ一品。
+                  </p>
+                  <div class="options">
+                    <h6>
+                      750円
+                    </h6>
+                    <a href="#" class="add-to-cart-btn" data-id="burger-15" data-name="デリシャスバーガー" data-price="750">
+                      <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 456.029 456.029" style="enable-background:new 0 0 456.029 456.029;" xml:space="preserve">
+                        <g>
+                          <g>
+                            <path d="M345.6,338.862c-29.184,0-53.248,23.552-53.248,53.248c0,29.184,23.552,53.248,53.248,53.248
+                         c29.184,0,53.248-23.552,53.248-53.248C398.336,362.926,374.784,338.862,345.6,338.862z" />
+                          </g>
+                        </g>
+                        <g>
+                          <g>
+                            <path d="M439.296,84.91c-1.024,0-2.56-0.512-4.096-0.512H112.64l-5.12-34.304C104.448,27.566,84.992,10.67,61.952,10.67H20.48
+                         C9.216,10.67,0,19.886,0,31.15c0,11.264,9.216,20.48,20.48,20.48h41.472c2.56,0,4.608,2.048,5.12,4.608l31.744,216.064
+                         c4.096,27.136,27.648,47.616,55.296,47.616h212.992c26.624,0,49.664-18.944,55.296-45.056l33.28-166.4
+                         C457.728,97.71,450.56,86.958,439.296,84.91z" />
+                          </g>
+                        </g>
+                        <g>
+                          <g>
+                            <path d="M215.04,389.55c-1.024-28.16-24.576-50.688-52.736-50.688c-29.696,1.536-52.224,26.112-51.2,55.296
+                         c1.024,28.16,24.064,50.688,52.224,50.688h1.024C193.536,443.31,216.576,418.734,215.04,389.55z" />
+                          </g>
+                        </g>
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 all pizza">
+            <div class="box">
+              <div>
+                <div class="img-box">
+                  <img src="images/f3.png" alt="" />
+                </div>
+                <div class="detail-box">
+                  <h5>
+                    デリシャスピザ
+                  </h5>
+                  <p>
+                    軽くもちっと焼き上げた生地に、サンマルツァーノ風トマトソース、スライスにんにく、オレガノ、フレッシュバジル、エキストラバージンオリーブオイルをトッピング。
+                  </p>
+                  <div class="options">
+                    <h6>
+                      850円
+                    </h6>
+                    <a href="#" class="add-to-cart-btn" data-id="pizza-17" data-name="デリシャスピザ（マリナーラ）" data-price="850">
+                      <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 456.029 456.029" style="enable-background:new 0 0 456.029 456.029;" xml:space="preserve">
+                        <g>
+                          <g>
+                            <path d="M345.6,338.862c-29.184,0-53.248,23.552-53.248,53.248c0,29.184,23.552,53.248,53.248,53.248
+                         c29.184,0,53.248-23.552,53.248-53.248C398.336,362.926,374.784,338.862,345.6,338.862z" />
+                          </g>
+                        </g>
+                        <g>
+                          <g>
+                            <path d="M439.296,84.91c-1.024,0-2.56-0.512-4.096-0.512H112.64l-5.12-34.304C104.448,27.566,84.992,10.67,61.952,10.67H20.48
+                         C9.216,10.67,0,19.886,0,31.15c0,11.264,9.216,20.48,20.48,20.48h41.472c2.56,0,4.608,2.048,5.12,4.608l31.744,216.064
+                         c4.096,27.136,27.648,47.616,55.296,47.616h212.992c26.624,0,49.664-18.944,55.296-45.056l33.28-166.4
+                         C457.728,97.71,450.56,86.958,439.296,84.91z" />
+                          </g>
+                        </g>
+                        <g>
+                          <g>
+                            <path d="M215.04,389.55c-1.024-28.16-24.576-50.688-52.736-50.688c-29.696,1.536-52.224,26.112-51.2,55.296
+                         c1.024,28.16,24.064,50.688,52.224,50.688h1.024C193.536,443.31,216.576,418.734,215.04,389.55z" />
+                          </g>
+                        </g>
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 all pasta">
+            <div class="box">
+              <div>
+                <div class="img-box">
+                  <img src="images/f4.png" alt="" />
+                </div>
+                <div class="detail-box">
+                  <h5>
+                    デリシャスパスタ
+                  </h5>
+                  <p>
+                    注文ごとに茹で上げ、フレッシュでコクのあるソースと絡めた心温まるパスタ。ゆったりしたランチや気軽なディナーにぴったりです。
+                  </p>
+                  <div class="options">
+                    <h6>
+                      900円
+                    </h6>
+                    <a href="#" class="add-to-cart-btn" data-id="pasta-18" data-name="デリシャスパスタ" data-price="900">
+                      <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 456.029 456.029" style="enable-background:new 0 0 456.029 456.029;" xml:space="preserve">
+                        <g>
+                          <g>
+                            <path d="M345.6,338.862c-29.184,0-53.248,23.552-53.248,53.248c0,29.184,23.552,53.248,53.248,53.248
+                         c29.184,0,53.248-23.552,53.248-53.248C398.336,362.926,374.784,338.862,345.6,338.862z" />
+                          </g>
+                        </g>
+                        <g>
+                          <g>
+                            <path d="M439.296,84.91c-1.024,0-2.56-0.512-4.096-0.512H112.64l-5.12-34.304C104.448,27.566,84.992,10.67,61.952,10.67H20.48
+                         C9.216,10.67,0,19.886,0,31.15c0,11.264,9.216,20.48,20.48,20.48h41.472c2.56,0,4.608,2.048,5.12,4.608l31.744,216.064
+                         c4.096,27.136,27.648,47.616,55.296,47.616h212.992c26.624,0,49.664-18.944,55.296-45.056l33.28-166.4
+                         C457.728,97.71,450.56,86.958,439.296,84.91z" />
+                          </g>
+                        </g>
+                        <g>
+                          <g>
+                            <path d="M215.04,389.55c-1.024-28.16-24.576-50.688-52.736-50.688c-29.696,1.536-52.224,26.112-51.2,55.296
+                         c1.024,28.16,24.064,50.688,52.224,50.688h1.024C193.536,443.31,216.576,418.734,215.04,389.55z" />
+                          </g>
+                        </g>
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 all side fries">
+            <div class="box">
+              <div>
+                <div class="img-box">
+                  <img src="images/f5.png" alt="" />
+                </div>
+                <div class="detail-box">
+                  <h5>
+                    フレンチフライ
+                  </h5>
+                  <p>
+                    二度揚げして黄金色に仕上げたポテトに細かな海塩を振り、熱々をお届けします。定番ケチャップまたは特製マヨネーズでお楽しみください。
+                  </p>
+                  <div class="options">
+                    <h6>
+                      450円
+                    </h6>
+                    <a href="#" class="add-to-cart-btn" data-id="fries-10" data-name="フレンチフライ" data-price="450">
+                      <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 456.029 456.029" style="enable-background:new 0 0 456.029 456.029;" xml:space="preserve">
+                        <g>
+                          <g>
+                            <path d="M345.6,338.862c-29.184,0-53.248,23.552-53.248,53.248c0,29.184,23.552,53.248,53.248,53.248
+                         c29.184,0,53.248-23.552,53.248-53.248C398.336,362.926,374.784,338.862,345.6,338.862z" />
+                          </g>
+                        </g>
+                        <g>
+                          <g>
+                            <path d="M439.296,84.91c-1.024,0-2.56-0.512-4.096-0.512H112.64l-5.12-34.304C104.448,27.566,84.992,10.67,61.952,10.67H20.48
+                         C9.216,10.67,0,19.886,0,31.15c0,11.264,9.216,20.48,20.48,20.48h41.472c2.56,0,4.608,2.048,5.12,4.608l31.744,216.064
+                         c4.096,27.136,27.648,47.616,55.296,47.616h212.992c26.624,0,49.664-18.944,55.296-45.056l33.28-166.4
+                         C457.728,97.71,450.56,86.958,439.296,84.91z" />
+                          </g>
+                        </g>
+                        <g>
+                          <g>
+                            <path d="M215.04,389.55c-1.024-28.16-24.576-50.688-52.736-50.688c-29.696,1.536-52.224,26.112-51.2,55.296
+                         c1.024,28.16,24.064,50.688,52.224,50.688h1.024C193.536,443.31,216.576,418.734,215.04,389.55z" />
+                          </g>
+                        </g>
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 all pizza">
+            <div class="box">
+              <div>
+                <div class="img-box">
+                  <img src="images/f6.png" alt="" />
+                </div>
+                <div class="detail-box">
+                  <h5>
+                    デリシャスピザ
+                  </h5>
+                  <p>
+                    香ばしく焼き上げた生地に、サンマルツァーノ風トマトソース、フレッシュモッツァレラ、香り高いバジル、エキストラバージンオリーブオイルを合わせた一枚です。
+                  </p>
+                  <div class="options">
+                    <h6>
+                      750円
+                    </h6>
+                    <a href="#" class="add-to-cart-btn" data-id="pizza-15" data-name="デリシャスピザ（マルゲリータ）" data-price="750">
+                      <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 456.029 456.029" style="enable-background:new 0 0 456.029 456.029;" xml:space="preserve">
+                        <g>
+                          <g>
+                            <path d="M345.6,338.862c-29.184,0-53.248,23.552-53.248,53.248c0,29.184,23.552,53.248,53.248,53.248
+                         c29.184,0,53.248-23.552,53.248-53.248C398.336,362.926,374.784,338.862,345.6,338.862z" />
+                          </g>
+                        </g>
+                        <g>
+                          <g>
+                            <path d="M439.296,84.91c-1.024,0-2.56-0.512-4.096-0.512H112.64l-5.12-34.304C104.448,27.566,84.992,10.67,61.952,10.67H20.48
+                         C9.216,10.67,0,19.886,0,31.15c0,11.264,9.216,20.48,20.48,20.48h41.472c2.56,0,4.608,2.048,5.12,4.608l31.744,216.064
+                         c4.096,27.136,27.648,47.616,55.296,47.616h212.992c26.624,0,49.664-18.944,55.296-45.056l33.28-166.4
+                         C457.728,97.71,450.56,86.958,439.296,84.91z" />
+                          </g>
+                        </g>
+                        <g>
+                          <g>
+                            <path d="M215.04,389.55c-1.024-28.16-24.576-50.688-52.736-50.688c-29.696,1.536-52.224,26.112-51.2,55.296
+                         c1.024,28.16,24.064,50.688,52.224,50.688h1.024C193.536,443.31,216.576,418.734,215.04,389.55z" />
+                          </g>
+                        </g>
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 all pizza">
+            <div class="box">
+              <div>
+                <div class="img-box">
+                  <img src="images/f3.png" alt="ペパロニピザ" />
+                </div>
+                <div class="detail-box">
+                  <h5>ペパロニピザ</h5>
+                  <p>香ばしい生地にトマトソース、モッツァレラ、スパイシーなペパロニをたっぷりのせて焼き上げました。</p>
+                  <div class="options">
+                    <h6>1150円</h6>
+                    <a href="#" class="add-to-cart-btn" data-id="pizza-22" data-name="ペパロニピザ" data-price="1150" aria-label="ペパロニピザをカートに追加">
+                      <i class="fa fa-plus" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 all pizza">
+            <div class="box">
+              <div>
+                <div class="img-box">
+                  <img src="images/f6.png" alt="クアトロチーズピザ" />
+                </div>
+                <div class="detail-box">
+                  <h5>クアトロチーズピザ</h5>
+                  <p>モッツァレラ、チェダー、ゴルゴンゾーラ、パルメザンの4種のチーズを楽しめる濃厚なピザです。</p>
+                  <div class="options">
+                    <h6>1250円</h6>
+                    <a href="#" class="add-to-cart-btn" data-id="pizza-23" data-name="クアトロチーズピザ" data-price="1250" aria-label="クアトロチーズピザをカートに追加">
+                      <i class="fa fa-plus" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 all burger">
+            <div class="box">
+              <div>
+                <div class="img-box">
+                  <img src="images/f2.png" alt="ダブルチーズバーガー" />
+                </div>
+                <div class="detail-box">
+                  <h5>ダブルチーズバーガー</h5>
+                  <p>ビーフパティを2枚重ね、チェダーチーズ、レタス、トマトをふんわりバンズで挟みました。</p>
+                  <div class="options">
+                    <h6>1050円</h6>
+                    <a href="#" class="add-to-cart-btn" data-id="burger-21" data-name="ダブルチーズバーガー" data-price="1050" aria-label="ダブルチーズバーガーをカートに追加">
+                      <i class="fa fa-plus" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 all burger">
+            <div class="box">
+              <div>
+                <div class="img-box">
+                  <img src="images/f2.png" alt="クリスピーチキンバーガー" />
+                </div>
+                <div class="detail-box">
+                  <h5>クリスピーチキンバーガー</h5>
+                  <p>外はサクサク、中はジューシーなチキンに、シャキシャキレタスと特製ソースを合わせました。</p>
+                  <div class="options">
+                    <h6>900円</h6>
+                    <a href="#" class="add-to-cart-btn" data-id="burger-18" data-name="クリスピーチキンバーガー" data-price="900" aria-label="クリスピーチキンバーガーをカートに追加">
+                      <i class="fa fa-plus" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 all pasta">
+            <div class="box">
+              <div>
+                <div class="img-box">
+                  <img src="images/f4.png" alt="濃厚カルボナーラ" />
+                </div>
+                <div class="detail-box">
+                  <h5>濃厚カルボナーラ</h5>
+                  <p>ベーコンと黒こしょうを合わせ、卵とチーズのクリーミーなソースで仕上げた定番パスタです。</p>
+                  <div class="options">
+                    <h6>1000円</h6>
+                    <a href="#" class="add-to-cart-btn" data-id="pasta-20" data-name="濃厚カルボナーラ" data-price="1000" aria-label="濃厚カルボナーラをカートに追加">
+                      <i class="fa fa-plus" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 all pasta">
+            <div class="box">
+              <div>
+                <div class="img-box">
+                  <img src="images/f4.png" alt="ボロネーゼパスタ" />
+                </div>
+                <div class="detail-box">
+                  <h5>ボロネーゼパスタ</h5>
+                  <p>じっくり煮込んだ牛ひき肉とトマトのソースを、もちもちのパスタにたっぷり絡めました。</p>
+                  <div class="options">
+                    <h6>1050円</h6>
+                    <a href="#" class="add-to-cart-btn" data-id="pasta-21" data-name="ボロネーゼパスタ" data-price="1050" aria-label="ボロネーゼパスタをカートに追加">
+                      <i class="fa fa-plus" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 all side">
+            <div class="box">
+              <div>
+                <div class="img-box">
+                  <img src="images/f5.png" alt="オニオンリング" />
+                </div>
+                <div class="detail-box">
+                  <h5>オニオンリング</h5>
+                  <p>甘みのある玉ねぎをサクサクの衣で揚げた、おつまみにもぴったりの一品です。</p>
+                  <div class="options">
+                    <h6>550円</h6>
+                    <a href="#" class="add-to-cart-btn" data-id="side-onion-12" data-name="オニオンリング" data-price="550" aria-label="オニオンリングをカートに追加">
+                      <i class="fa fa-plus" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 all side">
+            <div class="box">
+              <div>
+                <div class="img-box">
+                  <img src="images/f2.png" alt="チキンウィング" />
+                </div>
+                <div class="detail-box">
+                  <h5>チキンウィング</h5>
+                  <p>香ばしく焼き上げたチキンウィングに、甘辛い特製ソースを絡めました。</p>
+                  <div class="options">
+                    <h6>900円</h6>
+                    <a href="#" class="add-to-cart-btn" data-id="side-wings-18" data-name="チキンウィング" data-price="900" aria-label="チキンウィングをカートに追加">
+                      <i class="fa fa-plus" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 all drink">
+            <div class="box">
+              <div>
+                <div class="img-box">
+                  <img src="images/d2.png" alt="コーラ" />
+                </div>
+                <div class="detail-box">
+                  <h5>コーラ</h5>
+                  <p>氷を入れて冷たく仕上げた、食事によく合う定番の炭酸ドリンクです。</p>
+                  <div class="options">
+                    <h6>300円</h6>
+                    <a href="#" class="add-to-cart-btn" data-id="drink-cola-8" data-name="コーラ" data-price="300" aria-label="コーラをカートに追加">
+                      <i class="fa fa-plus" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 all drink">
+            <div class="box">
+              <div>
+                <div class="img-box">
+                  <img src="images/d1.png" alt="レモンソーダ" />
+                </div>
+                <div class="detail-box">
+                  <h5>レモンソーダ</h5>
+                  <p>爽やかなレモン風味とすっきりした炭酸が楽しめる、冷たいソーダです。</p>
+                  <div class="options">
+                    <h6>300円</h6>
+                    <a href="#" class="add-to-cart-btn" data-id="drink-lemon-8" data-name="レモンソーダ" data-price="300" aria-label="レモンソーダをカートに追加">
+                      <i class="fa fa-plus" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 all drink">
+            <div class="box">
+              <div>
+                <div class="img-box">
+                  <img src="images/d3.png" alt="アイスティー" />
+                </div>
+                <div class="detail-box">
+                  <h5>アイスティー</h5>
+                  <p>香り豊かな紅茶をすっきり冷たく仕上げました。お食事のお供にどうぞ。</p>
+                  <div class="options">
+                    <h6>300円</h6>
+                    <a href="#" class="add-to-cart-btn" data-id="drink-tea-8" data-name="アイスティー" data-price="300" aria-label="アイスティーをカートに追加">
+                      <i class="fa fa-plus" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-box">
+        <a href="#" data-toggle="modal" data-target="#cartModal">
+          カートを見る
+        </a>
+      </div>
+    </div>
+  </section>
+  <!-- end food section -->
+
+  <!-- about section -->
+  <section class="about_section layout_padding">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="img-box">
+            <img src="images/about-img.png" alt="" />
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="detail-box">
+            <div class="heading_container">
+              <h2>
+                Funkeeについて
+              </h2>
+            </div>
+            <p>
+              Funkeeは料理に妥協しません。長時間発酵させた香ばしいナポリ風ピザから、肉汁あふれる手ごねバーガー、揚げたてサクサクのフライドポテトまで、すべて素材から丁寧に手作りしています。仲間と一緒に席について、Funkeeならではの味わいをぜひお楽しみください。
+            </p>
+            <a href="about.html">
+              詳しく見る
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- end about section -->
+
+  <!-- book section -->
+  <section class="book_section layout_padding">
+    <div class="container">
+      <div class="heading_container">
+        <h2>
+          席を予約する
+        </h2>
+      </div>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="form_container">
+            <form id="book-table-form">
+              <div>
+                <input type="text" id="book-name" name="name" class="form-control" placeholder="お名前" required />
+              </div>
+              <div>
+                <input type="tel" id="book-phone" name="phone" class="form-control" placeholder="電話番号" required />
+              </div>
+              <div>
+                <input type="email" id="book-email" name="email" class="form-control" placeholder="メールアドレス" required />
+              </div>
+              <div>
+                <select id="book-persons" name="persons" class="form-control nice-select wide" required>
+                  <option value="" disabled selected>
+                    ご利用人数を選択してください
+                  </option>
+                  <option value="2">2名</option>
+                  <option value="3">3名</option>
+                  <option value="4">4名</option>
+                  <option value="5">5名</option>
+                  <option value="6">6名</option>
+                  <option value="7">7名</option>
+                  <option value="8">8名</option>
+                  <option value="9">9名</option>
+                  <option value="10">10名</option>
+                </select>
+              </div>
+              <div>
+                <input type="date" id="book-date" name="date" class="form-control" required />
+              </div>
+              <div class="btn_box">
+                <button type="submit">
+                  予約する
+                </button>
+              </div>
+              <div id="book-error" class="alert alert-danger mt-3 d-none" role="alert"></div>
+              <div id="book-confirmation" class="alert alert-success mt-3 d-none" role="alert"></div>
+            </form>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="map_container">
+            <div id="googleMap"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- end book section -->
+
+  <!-- footer section -->
+  <footer class="footer_section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 footer-col">
+          <div class="footer_contact">
+            <h4>
+              お問い合わせ
+            </h4>
+            <div class="contact_link_box">
+              <a href="#">
+                <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 10a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+                <span>
+                  アクセス
+                </span>
+              </a>
+              <a href="tel:00000000" aria-label="電話 00000000">
+                <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.36 11.36 0 0 0 .57 3.57 1 1 0 0 1-.25 1.02z"/></svg>
+                <span>
+                  電話 00000000
+                </span>
+              </a>
+              <a href="mailto:funkee@gmail.com">
+                <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg>
+                <span>
+                  funkee@gmail.com
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 footer-col">
+          <div class="footer_detail">
+            <a href="index.html" class="footer-logo">
+              Funkee
+            </a>
+            <p>
+              Funkeeでは毎日できたての料理を、熱々で力強く、記憶に残る味わいでお届けします。
+            </p>
+            <div class="footer_social">
+              <span class="social-mark social-facebook" role="img" aria-label="Facebook">f</span>
+              <span class="social-mark social-line" role="img" aria-label="LINE">LINE</span>
+              <span class="social-mark social-instagram" role="img" aria-label="Instagram"></span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 footer-col">
+          <h4>
+            営業時間
+          </h4>
+          <p>
+            毎日営業
+          </p>
+          <p>
+            10:00 - 22:00
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart & Order Modal -->
+  <div class="modal fade" id="cartModal" tabindex="-1" role="dialog" aria-labelledby="cartModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg cart-modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="cartModalLabel">Funkee カート</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div id="cart-items-container"></div>
+          <div class="cart-summary d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+            <div>
+              <h6 class="mb-1">合計点数: <span id="cart-quantity-total">0</span>点</h6>
+              <h5 class="mb-0">合計: <span id="cart-total">0円</span></h5>
+            </div>
+            <button type="button" id="clear-cart-btn" class="btn btn-sm btn-outline-danger">カートを空にする</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Online order modal -->
+  <div class="modal fade" id="orderModal" tabindex="-1" role="dialog" aria-labelledby="orderModalLabel" aria-hidden="true">
+    <div class="modal-dialog order-modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="orderModalLabel">オンライン注文</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <section class="order-summary-section" aria-labelledby="orderSummaryTitle">
+            <h6 id="orderSummaryTitle">ご注文内容</h6>
+            <div id="order-items-container" class="order-items-container"></div>
+            <div class="order-total-row">
+              <span>合計</span>
+              <strong id="order-total">0円</strong>
+            </div>
+          </section>
+          <form id="order-form">
+            <div class="form-group">
+              <label for="customer-name">お名前</label>
+              <input type="text" id="customer-name" class="form-control" required autocomplete="name" placeholder="山田 花子" />
+            </div>
+            <div class="form-group">
+              <label for="customer-phone">電話番号</label>
+              <input type="tel" id="customer-phone" class="form-control" required autocomplete="tel" placeholder="090-1234-5678" />
+            </div>
+            <div class="form-group">
+              <label for="customer-address">お届け先住所</label>
+              <textarea id="customer-address" class="form-control" rows="2" required autocomplete="street-address" placeholder="東京都荒川区..."></textarea>
+            </div>
+            <button type="submit" id="order-submit-btn" class="btn btn-success btn-block">注文を確定する</button>
+          </form>
+          <div id="order-error" class="alert alert-danger mt-3 d-none" role="alert"></div>
+          <div id="order-confirmation" class="alert alert-success mt-3 d-none" role="alert"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- jQuery -->
+  <script src="js/jquery-3.4.1.min.js"></script>
+  <!-- popper js -->
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
+  <!-- custom script js -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- owl slider -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+  <!-- isotope js -->
+  <script src="https://unpkg.com/isotope-layout@3.0.4/dist/isotope.pkgd.min.js"></script>
+  <!-- nice select -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/js/jquery.nice-select.min.js"></script>
+  <!-- custom js -->
+  <script src="js/custom.js"></script>
+  <!-- cart & booking js -->
+  <script src="js/cart.js"></script>
+  <script src="js/store-status.js"></script>
+  <!-- Google Map -->
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCh39n5U-4IoWpsVGUHWdqB6puEkhRLdmI&callback=myMap"></script>
+  <!-- End Google Map -->
+
+</body>
+
+</html>
