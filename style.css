@@ -96,6 +96,8 @@ footer{padding:2rem 0;border-top:1px solid var(--line);color:var(--muted);font-s
  .logo{margin-right:auto}
  .hero-content,.about{grid-template-columns:1fr}
  .slide{aspect-ratio:4/3}
+ .slide h3{font-size:1.35rem}
+ .slide p{font-size:.9rem;line-height:1.5}
  .footer-content{align-items:center;flex-direction:column}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-video{display:none}.track{transition:none}.work-item img{transition:none}}
