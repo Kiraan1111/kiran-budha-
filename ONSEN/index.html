@@ -4,7 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f7f5f1">
-    <meta name="description" content="A modern ryokan in Higashiyama, Kyoto. Discover thoughtful rooms, seasonal kaiseki, and a quieter way to stay.">
+    <meta name="description" content="Discover FUMEIKAN, a modern Japanese ryokan with thoughtful rooms, seasonal kaiseki, warm hospitality, and a quieter way to stay.">
+    <meta name="keywords" content="FUMEIKAN, modern ryokan, Japanese inn, Japanese hospitality, seasonal kaiseki, Japanese dining, onsen">
+    <meta name="copyright" content="FUMEIKAN">
+    <meta name="author" content="FUMEIKAN">
+    <link rel="icon" type="image/png" href="assets/fumeikan-logo.png">
+    <link rel="apple-touch-icon" href="assets/fumeikan-logo.png">
     <title>FUMEIKAN — A Modern Ryokan in Tokyo</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +25,7 @@
       <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
         <a href="#stay" data-i18n="nav.stay">Stay</a>
         <a href="#rooms" data-i18n="nav.rooms">Rooms</a>
-        <a href="#dining" data-i18n="nav.dining">Dining</a>
+        <a href="#dining-menu" data-i18n="nav.dining">Dining</a>
         <a href="#experiences" data-i18n="nav.experiences">Experiences</a>
         <a href="#reviews" data-i18n="nav.reviews">Reviews</a>
         <a class="nav-booking" href="#booking"><span data-i18n="nav.book">Book your stay</span> <span aria-hidden="true">↗</span></a>
@@ -79,36 +84,73 @@
           </div>
           <div class="room-grid">
             <article class="room-card">
-              <a class="room-image" href="#booking">
+              <a class="room-image" href="#booking" data-room="Shinrin Suite (Private Bath)" data-amenities="rooms.wifi|rooms.nonSmoking|rooms.privateBath|rooms.gardenView|rooms.aircon|rooms.breakfast">
                 <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Warm private suite with a garden view" loading="lazy">
                 <span class="room-label">BEST SELLER</span>
+                <span class="discount-badge" data-i18n="rooms.discountTen">10% OFF</span>
               </a>
-              <div class="room-info"><h3>Shinrin Suite <span>(Private Bath)</span></h3><p>From <strong>¥68,000</strong> / night</p><div class="amenity-icons" aria-label="Garden, private bath, breakfast included"><span>⌂</span><span>♨</span><span>🍵</span></div></div>
+              <div class="room-info">
+                <h3>Shinrin Suite <span>(Private Bath)</span></h3>
+                <p><span class="original-price">¥68,000</span> <strong>¥61,200</strong> <span data-i18n="rooms.perNight">/ night</span></p>
+                <div class="room-spec"><span data-i18n="rooms.sizeLarge">42 m²</span><span data-i18n="rooms.maxTwo">Max 2 guests</span></div>
+              </div>
             </article>
             <article class="room-card">
-              <a class="room-image" href="#booking">
+              <a class="room-image" href="#booking" data-room="Bamboo View Corner Suite" data-amenities="rooms.wifi|rooms.nonSmoking|rooms.privateBath|rooms.gardenView|rooms.aircon|rooms.breakfast">
                 <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Sunlit room opening onto a green garden" loading="lazy">
                 <span class="room-label">GARDEN VIEW</span>
+                <span class="discount-badge" data-i18n="rooms.discountFifteen">15% OFF</span>
               </a>
-              <div class="room-info"><h3>Bamboo View Corner Suite</h3><p>From <strong>¥74,000</strong> / night</p><div class="amenity-icons" aria-label="Garden, private bath, breakfast included"><span>⌂</span><span>♨</span><span>🍵</span></div></div>
+              <div class="room-info">
+                <h3>Bamboo View Corner Suite</h3>
+                <p><span class="original-price">¥74,000</span> <strong>¥62,900</strong> <span data-i18n="rooms.perNight">/ night</span></p>
+                <div class="room-spec"><span data-i18n="rooms.sizeCorner">48 m²</span><span data-i18n="rooms.maxThree">Max 3 guests</span></div>
+              </div>
             </article>
             <article class="room-card">
-              <a class="room-image" href="#booking">
+              <a class="room-image" href="#booking" data-room="Kumo Twin Modern Room" data-amenities="rooms.wifi|rooms.nonSmoking|rooms.privateBath|rooms.aircon|rooms.safe|rooms.breakfast">
                 <img src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Quiet modern Japanese guest room" loading="lazy">
                 <span class="room-label">COUPLES &amp; FRIENDS</span>
+                <span class="discount-badge" data-i18n="rooms.discountFifteen">15% OFF</span>
               </a>
-              <div class="room-info"><h3>Kumo Twin Modern Room</h3><p>From <strong>¥52,000</strong> / night</p><div class="amenity-icons" aria-label="Twin beds, private bath, breakfast included"><span>⌂</span><span>♨</span><span>🍵</span></div></div>
+              <div class="room-info">
+                <h3>Kumo Twin Modern Room</h3>
+                <p><span class="original-price">¥52,000</span> <strong>¥44,200</strong> <span data-i18n="rooms.perNight">/ night</span></p>
+                <div class="room-spec"><span data-i18n="rooms.sizeMedium">32 m²</span><span data-i18n="rooms.twinBeds">2 twin beds</span></div>
+              </div>
             </article>
             <article class="room-card">
-              <a class="room-image" href="#booking">
-                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Minimal tatami room with traditional details" loading="lazy">
+              <a class="room-image" href="#booking" data-room="Tsuki Standard Tatami" data-amenities="rooms.wifi|rooms.nonSmoking|rooms.privateBath|rooms.tatami|rooms.aircon|rooms.breakfast">
+                <img src="assets/tsuki-tatami-room.jpg" alt="Traditional Japanese tatami room with shoji screens and low wooden tables" loading="lazy" decoding="async">
                 <span class="room-label">TRADITIONAL</span>
+                <span class="discount-badge" data-i18n="rooms.discountTen">10% OFF</span>
               </a>
-              <div class="room-info"><h3>Tsuki Standard Tatami</h3><p>From <strong>¥45,000</strong> / night</p><div class="amenity-icons" aria-label="Tatami, private bath, breakfast included"><span>⌂</span><span>♨</span><span>🍵</span></div></div>
+              <div class="room-info">
+                <h3>Tsuki Standard Tatami</h3>
+                <p><span class="original-price">¥45,000</span> <strong>¥40,500</strong> <span data-i18n="rooms.perNight">/ night</span></p>
+                <div class="room-spec"><span data-i18n="rooms.sizeTatami">28 m²</span><span data-i18n="rooms.maxFour">Max 4 guests</span></div>
+              </div>
             </article>
           </div>
         </div>
       </section>
+
+      <dialog class="room-dialog" id="room-dialog" aria-labelledby="room-dialog-title">
+        <button class="room-dialog-close" type="button" aria-label="Close room details">×</button>
+        <div class="room-dialog-image image-frame">
+          <img id="room-dialog-photo" src="" alt="">
+          <span class="room-dialog-status" data-i18n="rooms.available">Available</span>
+        </div>
+        <div class="room-dialog-content">
+          <p class="eyebrow" data-i18n="rooms.detailEyebrow">ROOM DETAILS</p>
+          <h2 id="room-dialog-title"></h2>
+          <p class="room-dialog-price" id="room-dialog-price"></p>
+          <div class="room-dialog-spec" id="room-dialog-spec"></div>
+          <h3 data-i18n="rooms.includesHeading">Available amenities</h3>
+          <ul class="room-dialog-amenities" id="room-dialog-amenities"></ul>
+          <button class="button button-dark" id="room-dialog-book" type="button" data-i18n="rooms.bookThisRoom">Book this room</button>
+        </div>
+      </dialog>
 
       <section class="section layers" id="stay">
         <div class="layers-heading">
@@ -134,6 +176,96 @@
             <img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="A Kyoto street at twilight" loading="lazy">
             <div><p class="eyebrow" data-i18n="stay.out.label">04 / OUT &amp; ABOUT</p><h3 data-i18n="stay.out.title">Gentle Experiences</h3><p data-i18n="stay.out.text">Tea, lantern walks, river air. Daily offerings that balance culture and comfort—choose what fits your mood.</p><span class="tag" data-i18n="stay.out.tag1">Tea Ritual</span><span class="tag" data-i18n="stay.out.tag2">Art Walk</span></div>
           </article>
+        </div>
+      </section>
+
+      <section class="section dining-menu" id="dining-menu">
+        <div class="dining-menu-heading">
+          <div>
+            <p class="eyebrow" data-i18n="menu.eyebrow">FROM THE SEASON</p>
+            <h2 data-i18n="menu.heading">Dining menu</h2>
+          </div>
+          <p data-i18n="menu.copy">Seasonal ingredients, carefully prepared and served in the quiet elegance of FUMEIKAN.</p>
+        </div>
+        <div class="menu-grid">
+          <article class="menu-card">
+            <div class="menu-photo image-frame">
+              <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Japanese breakfast dishes with rice and seasonal vegetables" loading="lazy">
+            </div>
+            <div class="menu-card-heading">
+              <p class="eyebrow" data-i18n="menu.breakfastLabel">BREAKFAST · 07:30–10:00</p>
+              <h3 data-i18n="menu.breakfastTitle">Japanese Morning Set</h3>
+              <strong data-i18n="menu.breakfastPrice">¥4,500 per person</strong>
+            </div>
+            <ul>
+              <li><span data-i18n="menu.breakfastOne">Grilled seasonal fish</span><small data-i18n="menu.breakfastOneDetail">daikon · grated yam</small></li>
+              <li><span data-i18n="menu.breakfastTwo">Kyo-yasai simmered dish</span><small data-i18n="menu.breakfastTwoDetail">seasonal Kyoto vegetables</small></li>
+              <li><span data-i18n="menu.breakfastThree">Rice, miso soup and pickles</span><small data-i18n="menu.breakfastThreeDetail">Kyoto-style red miso</small></li>
+              <li><span data-i18n="menu.breakfastFour">Soft-boiled farm egg</span><small data-i18n="menu.breakfastFourDetail">nori · fresh wasabi</small></li>
+            </ul>
+          </article>
+
+          <article class="menu-card menu-card-featured">
+            <div class="menu-photo image-frame">
+              <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Seasonal Japanese kaiseki course" loading="lazy">
+            </div>
+            <div class="menu-card-heading">
+              <p class="eyebrow" data-i18n="menu.dinnerLabel">DINNER · 18:00–21:00</p>
+              <h3 data-i18n="menu.dinnerTitle">Seasonal Kaiseki</h3>
+              <strong data-i18n="menu.dinnerPrice">From ¥12,000 per person</strong>
+            </div>
+            <ul>
+              <li><span data-i18n="menu.dinnerOne">Sakizuke</span><small data-i18n="menu.dinnerOneDetail">seasonal appetizer</small></li>
+              <li><span data-i18n="menu.dinnerTwo">Mukozuke</span><small data-i18n="menu.dinnerTwoDetail">chef’s sashimi selection</small></li>
+              <li><span data-i18n="menu.dinnerThree">Takiawase</span><small data-i18n="menu.dinnerThreeDetail">simmered mountain vegetables</small></li>
+              <li><span data-i18n="menu.dinnerFour">Yakimono</span><small data-i18n="menu.dinnerFourDetail">chargrilled fish</small></li>
+              <li><span data-i18n="menu.dinnerFive">Rice, miso soup and pickles</span><small data-i18n="menu.dinnerFiveDetail">finished with seasonal dessert</small></li>
+            </ul>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-photo image-frame">
+              <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Japanese tea and drink pairings" loading="lazy">
+            </div>
+            <div class="menu-card-heading">
+              <p class="eyebrow" data-i18n="menu.drinksLabel">DRINKS &amp; TEA</p>
+              <h3 data-i18n="menu.drinksTitle">Selected Pairings</h3>
+              <strong data-i18n="menu.drinksPrice">¥3,500–¥8,000</strong>
+            </div>
+            <ul>
+              <li><span data-i18n="menu.drinkOne">Kyoto craft sake</span><small data-i18n="menu.drinkOneDetail">served by the glass</small></li>
+              <li><span data-i18n="menu.drinkTwo">Japanese whisky</span><small data-i18n="menu.drinkTwoDetail">highball or straight</small></li>
+              <li><span data-i18n="menu.drinkThree">Local tea selection</span><small data-i18n="menu.drinkThreeDetail">sencha · hojicha · matcha</small></li>
+              <li><span data-i18n="menu.drinkFour">Zero-proof pairing</span><small data-i18n="menu.drinkFourDetail">seasonal juice and tea</small></li>
+            </ul>
+          </article>
+        </div>
+        <p class="menu-note" data-i18n="menu.note">Menu items and ingredients may change with the season. Please mention allergies or dietary preferences when booking.</p>
+      </section>
+
+      <section class="section onsen-gallery" id="onsen">
+        <div class="onsen-gallery-heading">
+          <div>
+            <p class="eyebrow" data-i18n="onsen.eyebrow">A MOMENT IN WARM WATER</p>
+            <h2 data-i18n="onsen.heading">Onsen, close to nature.</h2>
+          </div>
+          <p data-i18n="onsen.copy">Take in two open-air Japanese hot-spring settings framed by forest, stone and flowing water—a reminder to slow down.</p>
+        </div>
+        <div class="onsen-gallery-grid">
+          <figure class="onsen-photo-card">
+            <div class="onsen-photo image-frame">
+              <img src="assets/takanoyu-rotenburo.jpg" alt="Wooden outdoor hot-spring bath beside a forest stream at Takanoyu Onsen" loading="lazy" decoding="async">
+              <span class="image-caption" data-i18n="onsen.forestCaption">Forest-side rotenburo · Takanoyu</span>
+            </div>
+            <figcaption class="photo-credit"><a href="https://commons.wikimedia.org/wiki/File:Takanoyu_Onsen_Rotenburo_086.jpg" target="_blank" rel="noopener noreferrer">Photo: RickardA / Wikimedia Commons (Public domain)</a></figcaption>
+          </figure>
+          <figure class="onsen-photo-card">
+            <div class="onsen-photo image-frame">
+              <img src="assets/geto-onsen-river-bath.jpg" alt="Open-air bath beside a clear mountain stream at Geto Hot Springs" loading="lazy" decoding="async">
+              <span class="image-caption" data-i18n="onsen.riverCaption">Hot spring beside a mountain stream</span>
+            </div>
+            <figcaption class="photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Oyu_open-air_bath_and_Kotengu_Calcareous_Sinter_at_Geto_Hot_Springs.jpg" target="_blank" rel="noopener noreferrer">さかおり / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></figcaption>
+          </figure>
         </div>
       </section>
 
@@ -188,10 +320,64 @@
         <div class="field"><label for="room" data-i18n="booking.room">Room preference</label><select id="room" name="room"><option value="" data-i18n="booking.anyRoom">Any room</option><option>Shinrin Suite (Private Bath)</option><option>Bamboo View Corner Suite</option><option>Kumo Twin Modern Room</option><option>Tsuki Standard Tatami</option></select></div>
         <div class="field"><label for="dietary" data-i18n="booking.dietary">Dietary preference</label><input id="dietary" name="dietary" type="text" placeholder="e.g. Vegetarian, allergies" data-i18n-placeholder="booking.dietaryPlaceholder"><small data-i18n="booking.dietaryNote">We’ll adjust kaiseki if possible.</small></div>
         <div class="field"><label for="email" data-i18n="booking.email">Contact email</label><input id="email" name="email" type="email" placeholder="you@example.com" data-i18n-placeholder="booking.emailPlaceholder" required></div>
+        <fieldset class="field field-full payment-options">
+          <legend data-i18n="booking.payment">Payment method</legend>
+          <div class="payment-grid">
+            <label><input type="radio" name="payment" value="visa" required><span class="payment-logo logo-visa">VISA</span></label>
+            <label><input type="radio" name="payment" value="mastercard"><span class="payment-logo logo-mastercard"><i></i><i></i></span></label>
+            <label><input type="radio" name="payment" value="paypay"><span class="payment-logo payment-sprite sprite-paypay" aria-label="PayPay"></span></label>
+            <label><input type="radio" name="payment" value="rakuten-pay"><span class="payment-logo payment-sprite sprite-rakuten" aria-label="Rakuten Pay"></span></label>
+            <label><input type="radio" name="payment" value="line-pay"><span class="payment-logo logo-linepay" aria-label="LINE Pay"><i>LINE</i><b>Pay</b></span></label>
+            <label><input type="radio" name="payment" value="au-pay"><span class="payment-logo logo-aupay" aria-label="au PAY"><i>au</i><b>PAY</b></span></label>
+            <label><input type="radio" name="payment" value="apple-pay"><span class="payment-logo logo-applepay" aria-label="Apple Pay"><img src="assets/apple-pay-logo.png" alt=""></span></label>
+            <label><input type="radio" name="payment" value="bank-transfer"><span class="payment-logo logo-bank" data-i18n="booking.paymentBank">Bank transfer</span></label>
+            <label><input type="radio" name="payment" value="convenience-store"><span class="payment-logo logo-konbini" data-i18n="booking.paymentKonbini">Convenience store</span></label>
+            <label><input type="radio" name="payment" value="cash"><span class="payment-logo logo-cash" data-i18n="booking.paymentCash">Cash at property</span></label>
+          </div>
+          <small data-i18n="booking.paymentNote">Payment details will be securely confirmed after availability is checked.</small>
+        </fieldset>
         <div class="field field-full"><label for="notes" data-i18n="booking.notes">Anything else we should know? <span>(optional)</span></label><textarea id="notes" name="notes" rows="3" placeholder="A special occasion, accessibility needs, or a question..." data-i18n-placeholder="booking.notesPlaceholder"></textarea></div>
         <div class="form-actions"><button class="button button-outline" type="reset" data-i18n="booking.reset">Reset</button><button class="button button-dark" type="submit"><span data-i18n="booking.submit">Send request</span> <span aria-hidden="true">↗</span></button></div>
           <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
         </form>
+        <div class="cancellation-panel">
+          <div class="cancellation-heading">
+            <div>
+              <h3 data-i18n="booking.cancelHeading">Need to cancel a booking?</h3>
+              <p data-i18n="booking.cancelPolicy">For cancellations or changes to your stay dates, guest count, or number of rooms, cancellation fees are calculated based on your check-in date.</p>
+            </div>
+          </div>
+          <ul class="cancellation-rates">
+            <li data-i18n="booking.cancelRate.early">8 days or more before check-in: No fee</li>
+            <li data-i18n="booking.cancelRate.week">7–4 days before check-in: 30% of the accommodation fee</li>
+            <li data-i18n="booking.cancelRate.mid">3–2 days before check-in: 50% of the accommodation fee</li>
+            <li data-i18n="booking.cancelRate.eve">The day before check-in: 80% of the accommodation fee</li>
+            <li data-i18n="booking.cancelRate.day">On the day of check-in: 100% of the accommodation fee</li>
+            <li data-i18n="booking.cancelRate.noShow">No-show without notice: 100% of the accommodation fee</li>
+          </ul>
+          <div class="cancellation-notes">
+            <p data-i18n="booking.cancelNote.price">Cancellation fees are calculated from the total accommodation price at booking, including service charges and consumption tax.</p>
+            <p data-i18n="booking.cancelNote.meals">For plans including dinner or breakfast, the same policy applies because ingredients are arranged in advance.</p>
+          </div>
+          <form class="cancellation-form" id="cancellation-form">
+            <div class="field">
+              <label for="booking-reference" data-i18n="booking.cancelReference">Booking reference</label>
+              <input id="booking-reference" name="booking-reference" type="text" placeholder="e.g. FUM-123456" required>
+            </div>
+            <div class="field">
+              <label for="cancel-email" data-i18n="booking.cancelEmail">Email used for booking</label>
+              <input id="cancel-email" name="cancel-email" type="email" placeholder="you@example.com" required>
+            </div>
+            <div class="field field-full">
+              <label for="cancel-reason" data-i18n="booking.cancelReason">Reason <span>(optional)</span></label>
+              <textarea id="cancel-reason" name="cancel-reason" rows="2" data-i18n-placeholder="booking.cancelReasonPlaceholder" placeholder="Tell us why you need to cancel"></textarea>
+            </div>
+            <div class="form-actions">
+              <button class="button button-cancel" id="cancel-booking-button" type="submit" data-i18n="booking.cancelButton">Cancel booking</button>
+            </div>
+            <p class="form-message" id="cancel-message" role="status" aria-live="polite"></p>
+          </form>
+        </div>
       </section>
 
       <section class="location" aria-label="Location">
@@ -214,14 +400,14 @@
     <footer class="site-footer">
       <a class="footer-brand" href="#home"><span class="wordmark-jp">旅館 楓明館</span><span>FUMEIKAN <small data-i18n="footer.tagline">Modern Ryokan</small></span></a>
       <div class="footer-details"><span data-i18n="footer.hours">Hours: 09:00–20:00 (Front desk)</span><span data-i18n="footer.address">Address: 3 Chome-23-16 Hongo, Bunkyo City, Tokyo 113-0033</span><span data-i18n="footer.phone">Phone: 0120160350</span><a href="mailto:stay@fumeikan.example"><span data-i18n="footer.emailLabel">Email:</span> stay@fumeikan.example</a><span data-i18n="footer.copyright">© 2026 FUMEIKAN. All rights reserved.</span></div>
-      <a class="footer-social" href="https://www.instagram.com/sagunyakkharai/" target="_blank" rel="noopener noreferrer" aria-label="Visit Instagram profile @sagunyakkharai">
+      <a class="footer-social" href="https://www.figma.com/design/ajqDs8VqrBQmzmDGWpMnJw/Untitled?node-id=0-1&t=d2ZrrGCyBzL944XQ-1" target="_blank" rel="noopener noreferrer" aria-label="Visit Instagram profile @sagunyakkharai">
         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none">
           <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.7"/>
           <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/>
           <circle cx="17.5" cy="6.8" r="1" fill="currentColor"/>
         </svg>
       </a>
-      <a class="back-top" href="#home" aria-label="Back to top">↑</a>
     </footer>
+    <p id="page-top"><a href="#home" aria-label="ページトップ"><img src="assets/fumeikan-logo.png" alt="ページトップ"></a></p>
   </body>
 </html>

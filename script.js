@@ -10,7 +10,7 @@ const translations={
   tourismDescription:'ネパールの文化や観光地の魅力を発信し、より多くの人にその美しさと伝統を知ってもらいたいと考えています。',
   skillsLabel:'スキル',skillJapanese:'日本語',skillEnglish:'英語',skillNepali:'ネパール語',
   projectsTitle:'プロジェクト',sweetsDescription:'夜パフェ専門店のコンセプトサイト。メニューや店舗情報、所在地を紹介します。',
-  viewProject:'プロジェクトを見る',projectTwo:'Onsen2',projectTwoDescription:'客室、季節の料理、くつろぎの滞在を紹介するモダンな旅館のウェブサイト。',
+  viewProject:'プロジェクトを見る',projectTwo:'Onsen',projectTwoDescription:'客室、季節の料理、くつろぎの滞在を紹介するモダンな旅館のウェブサイト。',
   funkeeDescription:'メニュー、席の予約、注文機能を備えたピザ＆バーガーレストランのウェブサイト。',
   creativeTitle:'ポスター・写真作品',galleryControls:'ギャラリー操作',galleryLeft:'ギャラリーを左にスクロール',galleryRight:'ギャラリーを右にスクロール',
   workGallery:'ポスターと写真作品',posterPreviewLabel:'ネパール観光ポスターを拡大表示',posterAlt:'ネパール観光ポスター「Discover Nepal」',
